@@ -1,0 +1,992 @@
+/* authorities.css - Complete Styles for Authorities Portal */
+:root {
+    /* Color System */
+    --authority-primary: #1e40af;
+    --authority-primary-dark: #1e3a8a;
+    --authority-secondary: #374151;
+    --authority-accent: #dc2626;
+    --authority-success: #059669;
+    --authority-warning: #d97706;
+    --authority-info: #0369a1;
+    
+    /* Priority Colors */
+    --priority-emergency: #dc2626;
+    --priority-high: #ea580c;
+    --priority-medium: #d97706;
+    --priority-low: #059669;
+    
+    /* Neutral Colors */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    
+    /* Spacing */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    
+    /* Border Radius */
+    --radius-sm: 0.25rem;
+    --radius: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--gray-800);
+    background-color: var(--gray-50);
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.gap-4 {
+    gap: var(--space-4);
+}
+
+/* Main Layout */
+.authorities-container {
+    display: grid;
+    grid-template-areas: 
+        "sidebar main"
+        "sidebar main";
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: 1fr;
+    min-height: 100vh;
+}
+
+.authorities-sidebar {
+    grid-area: sidebar;
+    background: var(--authority-secondary);
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.authorities-main {
+    grid-area: main;
+    background: var(--gray-50);
+    overflow-y: auto;
+    padding: var(--space-6);
+}
+
+/* Sidebar Styles */
+.sidebar-header {
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--gray-600);
+}
+
+.sidebar-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+}
+
+.sidebar-header p {
+    color: var(--gray-300);
+    font-size: 0.875rem;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: var(--space-4);
+}
+
+.nav-link {
+    width: 100%;
+    padding: var(--space-4);
+    background: none;
+    border: none;
+    color: var(--gray-300);
+    text-align: left;
+    border-radius: var(--radius);
+    margin-bottom: var(--space-2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.nav-link.active {
+    background: var(--authority-primary);
+    color: white;
+}
+
+.user-section {
+    padding: var(--space-6);
+    border-top: 1px solid var(--gray-600);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--authority-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.user-details {
+    flex: 1;
+}
+
+.user-details span {
+    display: block;
+}
+
+.user-role {
+    font-size: 0.75rem;
+    color: var(--gray-400);
+}
+
+.btn-logout {
+    width: 100%;
+    padding: var(--space-3);
+    background: rgba(220, 38, 38, 0.1);
+    color: #fca5a5;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-logout:hover {
+    background: rgba(220, 38, 38, 0.2);
+}
+
+/* View Sections */
+.view-section {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+}
+
+.view-header h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+.view-controls {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+}
+
+/* Form Controls */
+input, select {
+    padding: var(--space-3);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--authority-primary);
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+}
+
+.stat-card {
+    background: white;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--gray-300);
+}
+
+.stat-card[data-priority="emergency"] {
+    border-left-color: var(--priority-emergency);
+    background: #fef2f2;
+}
+
+.stat-card[data-priority="high"] {
+    border-left-color: var(--priority-high);
+    background: #fff7ed;
+}
+
+.stat-card[data-priority="medium"] {
+    border-left-color: var(--priority-medium);
+    background: #fefce8;
+}
+
+.stat-card[data-priority="low"] {
+    border-left-color: var(--priority-low);
+    background: #f0fdf4;
+}
+
+.stat-number {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: var(--space-2);
+}
+
+.stat-label {
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Incident Cards */
+.incident-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--priority-medium);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.incident-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.incident-card.emergency {
+    border-left-color: var(--priority-emergency);
+    background: #fef2f2;
+}
+
+.incident-card.high {
+    border-left-color: var(--priority-high);
+    background: #fff7ed;
+}
+
+.incident-card.medium {
+    border-left-color: var(--priority-medium);
+    background: #fefce8;
+}
+
+.incident-card.low {
+    border-left-color: var(--priority-low);
+    background: #f0fdf4;
+}
+
+.incident-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: var(--space-3);
+}
+
+.incident-title {
+    font-weight: 600;
+    font-size: 1.125rem;
+    flex: 1;
+}
+
+.incident-priority {
+    padding: var(--space-1) var(--space-3);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.priority-emergency {
+    background: var(--priority-emergency);
+    color: white;
+}
+
+.priority-high {
+    background: var(--priority-high);
+    color: white;
+}
+
+.priority-medium {
+    background: var(--priority-medium);
+    color: white;
+}
+
+.priority-low {
+    background: var(--priority-low);
+    color: white;
+}
+
+.incident-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.incident-detail {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--gray-600);
+    font-size: 0.875rem;
+}
+
+.incident-actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.btn {
+    padding: var(--space-2) var(--space-3);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--authority-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--authority-primary-dark);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--gray-300);
+    color: var(--gray-700);
+}
+
+.btn-outline:hover {
+    background: var(--gray-50);
+}
+
+.btn-success {
+    background: var(--authority-success);
+    color: white;
+}
+
+.btn-success:hover {
+    background: #047857;
+}
+
+.btn-warning {
+    background: var(--authority-warning);
+    color: white;
+    border: none;
+}
+
+.btn-warning:hover {
+    background: #d97706;
+}
+
+.btn-danger {
+    background: var(--authority-accent);
+    color: white;
+    border: none;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: var(--space-1) var(--space-3);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-reported {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-assigned {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-investigating {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-resolved {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-closed {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+/* Map Container */
+.map-container {
+    position: relative;
+    height: 600px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background: var(--gray-100);
+    border: 1px solid var(--gray-300);
+}
+
+#authorities-map {
+    height: 100%;
+    width: 100%;
+    background: var(--gray-100);
+}
+
+/* Map Error State */
+.map-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background: var(--gray-50);
+    border: 2px dashed var(--gray-300);
+    border-radius: var(--radius);
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--gray-500);
+}
+
+.modal-close:hover {
+    color: var(--gray-700);
+}
+
+.modal-body {
+    padding: var(--space-6);
+}
+
+/* Team Management Styles */
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.team-section {
+    margin-bottom: 2rem;
+}
+
+.team-section h3 {
+    color: var(--gray-800);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.team-card {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    background: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.team-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.team-card.team-status-busy {
+    border-left: 4px solid var(--authority-warning);
+    background: #fffbf0;
+}
+
+.team-card.team-status-inactive {
+    border-left: 4px solid var(--authority-accent);
+    background: #fef2f2;
+    opacity: 0.7;
+}
+
+.team-card.team-status-active {
+    border-left: 4px solid var(--authority-success);
+}
+
+.team-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.team-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gray-900);
+}
+
+.team-status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.team-status.status-active {
+    background: var(--authority-success);
+    color: white;
+}
+
+.team-status.status-busy {
+    background: var(--authority-warning);
+    color: white;
+}
+
+.team-status.status-inactive {
+    background: var(--authority-accent);
+    color: white;
+}
+
+.team-details {
+    margin-bottom: 1rem;
+}
+
+.team-detail {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--gray-600);
+}
+
+.team-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.team-actions .btn-small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+}
+
+/* Team Form Styles */
+.team-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.team-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.team-form .form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--gray-300);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.team-form .form-control:focus {
+    outline: none;
+    border-color: var(--authority-primary);
+}
+
+.team-form .form-help {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--gray-500);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-200);
+}
+
+/* Team Assignment Modal Styles */
+.team-selection {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.team-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    margin-bottom: 0.5rem;
+    background: var(--gray-50);
+    transition: all 0.2s ease;
+}
+
+.team-option:hover {
+    background: var(--gray-100);
+}
+
+.team-info {
+    flex: 1;
+}
+
+.team-info strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--gray-900);
+}
+
+.team-details {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+.team-details span {
+    display: inline-block;
+}
+
+.assign-team-btn {
+    white-space: nowrap;
+}
+
+/* Incident Preview in Modal */
+.incident-preview {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--gray-50);
+    border-radius: 8px;
+    border-left: 4px solid var(--authority-primary);
+}
+
+.incident-preview h4 {
+    margin-bottom: 0.5rem;
+    color: var(--gray-800);
+}
+
+.incident-preview p {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+.modal-description {
+    color: var(--gray-600);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+/* Empty State Styles */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--gray-500);
+}
+
+.empty-state .btn {
+    margin-top: 1rem;
+}
+
+/* Connection Error Styles */
+.connection-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+}
+
+.connection-error h2 {
+    color: var(--authority-accent);
+    margin-bottom: 1rem;
+}
+
+/* Map Popup Styles */
+.map-popup {
+    min-width: 280px;
+    max-width: 350px;
+}
+
+.map-popup .popup-header {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.map-popup .popup-header h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gray-900);
+}
+
+.map-popup .popup-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.map-popup .popup-content {
+    margin-bottom: 1rem;
+}
+
+.map-popup .popup-field {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.map-popup .popup-field strong {
+    color: var(--gray-700);
+}
+
+.map-popup .popup-description {
+    margin-top: 0.25rem;
+    color: var(--gray-600);
+    line-height: 1.4;
+}
+
+.map-popup .popup-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-start;
+}
+
+.map-popup .btn-small {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+}
+
+/* Map Controls */
+.map-controls {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    background: white;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.map-controls select {
+    min-width: 120px;
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: var(--space-2);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Pulsing animation for emergency incidents */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+    }
+}
+
+.loading-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .authorities-container {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "main"
+            "main";
+    }
+    
+    .authorities-sidebar {
+        display: none;
+    }
+    
+    .view-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-4);
+    }
+    
+    .view-controls {
+        flex-direction: column;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .incident-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .map-container {
+        height: 400px;
+    }
+    
+    .teams-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .team-actions {
+        flex-direction: column;
+    }
+    
+    .team-details {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .map-controls {
+        top: 0.5rem;
+        right: 0.5rem;
+        left: 0.5rem;
+        flex-direction: column;
+    }
+    
+    .map-controls select {
+        min-width: auto;
+    }
+    
+    .map-popup {
+        min-width: 250px;
+        max-width: 300px;
+    }
+    
+    .map-popup .popup-actions {
+        flex-direction: column;
+    }
+}

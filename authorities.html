@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeCommunity - Authorities Portal</title>
+    <link rel="stylesheet" href="css/authorities.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="authorities-container">
+    <!-- Sidebar Navigation -->
+    <aside class="authorities-sidebar">
+        <div class="sidebar-header">
+            <h1>SafeCommunity</h1>
+            <p>Authorities Portal</p>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <button class="nav-link active" data-view="dashboard">
+                📊 Dashboard
+            </button>
+            <button class="nav-link" data-view="incidents">
+                🚨 Incidents
+            </button>
+            <button class="nav-link" data-view="teams">
+                👥 Response Teams
+            </button>
+            <button class="nav-link" data-view="map">
+                🗺️ Live Map
+            </button>
+        </nav>
+        
+        <div class="user-section">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">AD</div>
+                <div class="user-details">
+                    <span id="user-name">Authority User</span>
+                    <span class="user-role">Admin</span>
+                </div>
+            </div>
+            <button id="logout-btn" class="btn-logout">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="authorities-main">
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="view-section">
+            <div class="stats-grid">
+                <div class="stat-card" data-priority="emergency">
+                    <div class="stat-number" id="emergency-count">0</div>
+                    <div class="stat-label">Emergency Incidents</div>
+                </div>
+                <div class="stat-card" data-priority="high">
+                    <div class="stat-number" id="active-count">0</div>
+                    <div class="stat-label">Active Cases</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="team-count">0</div>
+                    <div class="stat-label">Available Teams</div>
+                </div>
+            </div>
+
+            <div class="recent-incidents">
+                <h2>Recent Incidents</h2>
+                <div id="recent-incidents-list"></div>
+            </div>
+        </section>
+
+        <!-- Incidents View -->
+        <section id="incidents-view" class="view-section hidden">
+            <div class="view-header">
+                <h2>Incident Management</h2>
+                <div class="view-controls">
+                    <input type="text" id="incident-search" placeholder="Search incidents...">
+                    <select id="status-filter">
+                        <option value="all">All Status</option>
+                        <option value="reported">Reported</option>
+                        <option value="assigned">Assigned</option>
+                        <option value="investigating">Investigating</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+            </div>
+            <div id="incidents-list"></div>
+        </section>
+
+      <!-- In teams-view section -->
+<section id="teams-view" class="view-section hidden">
+    <div class="view-header">
+        <h2>Response Teams Management</h2>
+        <div class="view-controls">
+            <button class="btn btn-primary" onclick="authoritiesPortal.showAddTeamModal()">
+                <i class="fas fa-plus"></i> Add Team
+            </button>
+        </div>
+    </div>
+    <div id="teams-list">
+        <div class="empty-state">
+            Loading teams...
+        </div>
+    </div>
+</section>
+
+<!-- In the map view section -->
+<section id="map-view" class="view-section hidden">
+    <div class="view-header">
+        <h2>Live Incident Map</h2>
+        <div class="view-controls">
+            <button class="btn btn-outline" id="refresh-map">
+                <span>🔄 Refresh Map</span>
+            </button>
+        </div>
+    </div>
+    <div class="map-container">
+        <div id="authorities-map"></div>
+    </div>
+</section>
+    </main>
+
+    <!-- Incident Details Modal -->
+    <div id="incident-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Incident Details</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="incident-modal-content">
+                <!-- Incident details will be loaded here -->
+            </div>
+        </div>
+    </div>
+<!-- In authorities.html - CORRECT SCRIPT ORDER -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="js/authorities-ui.js"></script>
+<script src="js/authorities-auth.js"></script>
+<script src="js/authorities-incidents.js"></script>
+<script src="js/authorities-teams.js"></script>
+<script src="js/authorities-map.js"></script> <!-- Map manager must come before core -->
+<script src="js/authorities-core.js"></script> <!-- Core comes last -->
+</body>
+</html>

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeCommunity - Neighborhood Safety Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<style>/* Auth Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-content {
+    background: white;
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 450px;
+    box-shadow: var(--shadow);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--text);
+}
+
+.close-modal {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-light);
+    background: none;
+    border: none;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close-modal:hover {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+/* Auth Tabs */
+.auth-tabs {
+    display: flex;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.tab {
+    flex: 1;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.tab:hover {
+    background: rgba(37, 99, 235, 0.05);
+    color: var(--primary);
+}
+
+.tab.active {
+    border-bottom-color: var(--primary);
+    color: var(--primary);
+    background: white;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Auth Forms */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.auth-form .form-group {
+    margin-bottom: 0;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.auth-form .form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    background: white;
+}
+
+.auth-form .form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.auth-form .form-control::placeholder {
+    color: var(--text-light);
+    opacity: 0.7;
+}
+
+/* Required field indicator */
+.auth-form label[for*="register-"]:after {
+    content: " *";
+    color: var(--error);
+}
+
+/* Button styles in modal */
+.modal .btn {
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.modal .btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.modal .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.modal .btn-large {
+    padding: 1rem;
+    font-size: 1rem;
+}
+
+/* Responsive design for modal */
+@media (max-width: 480px) {
+    .modal-content {
+        margin: 1rem;
+        max-width: calc(100% - 2rem);
+    }
+    
+    .modal-header {
+        padding: 1rem;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .tab {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .auth-form .form-control {
+        padding: 0.6rem;
+    }
+}
+/* Form disabled state */
+.form-control:disabled {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn.disabled {
+    background-color: #6c757d !important;
+    border-color: #6c757d !important;
+}
+
+/* Checkbox disabled state */
+.checkbox-label input:disabled + .checkmark {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Recording section disabled state */
+.recording-section:disabled {
+    opacity: 0.6;
+}
+
+/* Make it clear when form is disabled */
+.form-disabled-overlay {
+    position: relative;
+}
+
+.form-disabled-overlay::after {
+    content: "Please login to submit reports";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: var(--primary);
+    z-index: 10;
+    border-radius: var(--radius);
+}
+</style>
+<!-- Replace the config script with this for testing -->
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeCommunity</span>
+            </div>
+            
+            <div class="nav-links">
+    <a href="#map-section" class="nav-link active">Map</a>
+    <a href="#report-section" class="nav-link">Report</a>
+    <a href="#incidents-section" class="nav-link">Incidents</a>
+    <a href="#case-followup-section" class="nav-link">Case Follow Up</a>
+</div>
+            
+            <div class="auth-buttons">
+                <button id="login-btn" class="btn btn-outline">Login</button>
+                <button id="register-btn" class="btn btn-primary">Sign Up</button>
+                
+                <div id="user-info" class="user-info" style="display: none;">
+                    <div class="user-avatar"></div>
+                    <span id="user-name"></span>
+                    <button id="logout-btn" class="btn btn-text">Logout</button>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Keep Your Community Safe</h1>
+            <p>Report incidents, stay informed, and work together to create safer neighborhoods.</p>
+            <button id="hero-report-btn" class="btn btn-large btn-accent">
+                <i class="fas fa-plus"></i> Report Incident
+            </button>
+        </div>
+    </section>
+
+    
+    <!-- Report Section -->
+   <section id="report-section" class="section report-form-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Report an Incident</h2>
+            <p>Help keep your community safe by reporting suspicious activities or incidents</p>
+        </div>
+        
+        <form id="incident-report-form" class="report-form">
+            <div class="form-group">
+                <label for="crime-category">Incident Category *</label>
+                <select id="crime-category" class="form-control" required>
+                    <option value="">Select category</option>
+                    <!-- Options populated by JavaScript -->
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="incident-title">Incident Title *</label>
+                <input type="text" id="incident-title" class="form-control" 
+                       placeholder="Brief title of the incident" required maxlength="100">
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description *</label>
+                <textarea id="description" class="form-control" 
+                          placeholder="Provide detailed description of the incident..." 
+                          rows="4" required maxlength="1000"></textarea>
+                <div class="char-counter"><span id="desc-char-count">0</span>/1000</div>
+            </div>
+         <div class="form-row">
+    <div class="form-group">
+        <label for="location">Location Coordinates</label>
+        <input type="text" id="location" class="form-control" 
+               placeholder="Getting your location..." readonly>
+        <span class="location-status precise" id="location-status" style="display: none;">
+            <i class="fas fa-check-circle"></i> Precise location
+        </span>
+    </div>
+    
+    <div class="form-group">
+        <label for="datetime">Date & Time</label>
+        <input type="datetime-local" id="datetime" class="form-control">
+    </div>
+</div>
+
+<div class="form-group">
+    <label for="address">Address (Auto-detected)</label>
+    <input type="text" id="address" class="form-control auto-detected-address" 
+           placeholder="Location name will appear here..." readonly>
+    <span class="location-status" id="address-status">
+        <i class="fas fa-map-marker-alt"></i> Auto-detected from your location
+    </span>
+</div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="priority">Priority Level</label>
+                    <select id="priority" class="form-control">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="is-emergency">
+                        <span class="checkmark"></span>
+                        This is an emergency situation
+                    </label>
+                </div>
+            </div>
+
+            <!-- More Info Button -->
+            <div class="form-group">
+                <strong>If you want to provide more information on the incident</strong> 
+                <button type="button" id="more-info-btn" class="btn btn-outline">
+                    <i class="fas fa-info-circle"></i> More Info
+                </button>
+            </div>
+
+            <!-- Recording Section -->
+            <div class="recording-section">
+                <div class="section-header">
+                    <h3>Audio Recording (Optional)</h3>
+                    <p>Add audio evidence to your report</p>
+                </div>
+                
+                <div class="recording-controls">
+                    <button type="button" id="record-btn" class="btn btn-outline">
+                        <i class="fas fa-microphone"></i> Start Recording
+                    </button>
+                    <button type="button" id="stop-record-btn" class="btn btn-outline" disabled>
+                        <i class="fas fa-stop"></i> Stop Recording
+                    </button>
+                </div>
+                
+                <div id="recording-status" class="recording-status"></div>
+                <audio id="audio-playback" controls style="display: none; width: 100%; margin-top: 10px;"></audio>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+                <i class="fas fa-paper-plane"></i> Submit Incident Report
+            </button>
+        </form>
+    </div>
+</section>
+
+    <!-- Add this to your incidents section after the search box -->
+   <section id="incidents-section" class="section">
+       <div class="container">
+         <div class="section-header">
+            <h2>Recent Incidents</h2>
+            <p>Latest reports from your community</p>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" id="incident-search" class="form-control" 
+                   placeholder="Search incidents...">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+        
+        <div id="incidents-list" class="incidents-list">
+            <!-- Incidents will be loaded here -->
+        </div>
+        
+        <!-- Updated Pagination Controls -->
+        <div class="pagination-controls">
+            <button id="prev-page-btn" class="btn btn-outline" disabled>
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            
+            <div class="page-navigation">
+                <span class="page-info">Page </span>
+                <input type="number" id="page-input" class="page-input" min="1" value="1">
+                <span class="page-info"> of <span id="total-pages">1</span></span>
+            </div>
+            
+            <button id="next-page-btn" class="btn btn-outline" disabled>
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+    <!-- Emergency Panic Button -->
+    <div class="panic-button-container">
+        <button id="panic-btn" class="panic-btn">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>EMERGENCY</span>
+        </button>
+    </div>
+
+   <!-- Auth Modal -->
+<div id="auth-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modal-title">Login to SafeCommunity</h2>
+            <span class="close-modal">&times;</span>
+        </div>
+        
+        <div class="modal-body">
+            <div class="auth-tabs">
+                <div class="tab active" data-tab="login">Login</div>
+                <div class="tab" data-tab="register">Register</div>
+            </div>
+            
+            <!-- Login Tab -->
+            <div id="login-tab" class="tab-content active">
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" class="form-control" required placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" required placeholder="Enter your password">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+
+                        <a href="authorities.html" class="nav-link">Sign in as an authority</a>
+                </form>
+            </div>
+            
+            <!-- Register Tab -->
+            <div id="register-tab" class="tab-content">
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name *</label>
+                        <input type="text" id="register-name" class="form-control" required placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Email *</label>
+                        <input type="email" id="register-email" class="form-control" required placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-phone">Phone Number</label>
+                        <input type="tel" id="register-phone" class="form-control" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-neighborhood">Neighborhood</label>
+                        <input type="text" id="register-neighborhood" class="form-control" placeholder="Enter your neighborhood">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Password *</label>
+                        <input type="password" id="register-password" class="form-control" required placeholder="Create a password (min. 6 characters)" minlength="6">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Map Section -->
+    <section id="map-section" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Community Safety Map</h2>
+                <p>View recent incidents in your area</p>
+            </div>
+            
+            <div class="map-controls">
+                <div class="control-group">
+                    <label for="category-filter">Filter by Category:</label>
+                    <select id="category-filter" class="form-control">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="status-filter">Filter by Status:</label>
+                    <select id="status-filter" class="form-control">
+                        <option value="">All Status</option>
+                        <option value="reported">Reported</option>
+                        <option value="investigating">Investigating</option>
+                        <option value="resolved">Resolved</option>
+                    </select>
+                </div>
+                
+                <button id="location-btn" class="btn btn-outline">
+                    <i class="fas fa-location-arrow"></i> My Location
+                </button>
+                
+                <button id="refresh-btn" class="btn btn-outline">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            
+            <div id="map" class="map-container"></div>
+        </div>
+    </section>
+<!-- In your case-followup-section -->
+<section id="case-followup-section" class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>My Reported Cases</h2>
+            <p>Update the status of incidents you've reported</p>
+        </div>
+        
+        <!-- Search and Filter Controls -->
+        <div class="case-controls" style="margin-bottom: 1.5rem;">
+            <div class="search-box" style="max-width: 300px;">
+                <input type="text" id="case-search" class="form-control" 
+                       placeholder="Search your cases...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+        </div>
+        
+        <!-- Cases List -->
+        <div id="user-incidents-list" class="incidents-list">
+            <div class="no-incidents">
+                <i class="fas fa-user-clock"></i>
+                <p>Loading your reported incidents...</p>
+            </div>
+        </div>
+        
+        <!-- Pagination Controls -->
+        <div class="pagination-controls">
+            <button id="cases-prev-btn" class="btn btn-outline" disabled>
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            
+            <div class="page-navigation">
+                <span class="page-info">Page </span>
+                <input type="number" id="cases-page-input" class="page-input" min="1" value="1">
+                <span class="page-info"> of <span id="cases-total-pages">1</span></span>
+            </div>
+            
+            <button id="cases-next-btn" class="btn btn-outline" disabled>
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+    <!-- Notifications Container -->
+    <div id="notifications-container" class="notifications-container"></div>
+
+<!-- Load Leaflet CSS & JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Load Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Load your scripts in correct order -->
+<!-- Load your scripts in correct order -->
+<script src="config.js"></script>
+<script src="notification-manager.js"></script>
+<script src="auth-manager.js"></script>
+<script src="incident-manager.js"></script>
+<script src="recording-manager.js"></script>
+<script src="map-manager.js"></script>
+<script src="incident-details-modal.js"></script> <!-- ADD THIS LINE -->
+<script src="main.js"></script>
+<!-- Add this to your index.html after the other script tags -->
+
+</body>
+</html>
